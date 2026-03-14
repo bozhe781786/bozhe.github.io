@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bozhe 的个人主页</title>
+    <style>
+        /* 全局重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+        }
+
+        /* 顶部导航栏 */
+        .navbar {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+        }
+
+        .nav-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn:active {
+            transform: translateY(0);
+        }
+
+        .nav-btn.primary {
+            background: #7e22ce;
+        }
+
+        .nav-btn.primary:hover {
+            background: #6b21a8;
+        }
+
+        /* 主内容区 */
+        .hero {
+            width: 100%;
+            min-height: 100vh;
+            background-image: url("0c2c234acf8a3ad52a3f700d48ec471f.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            padding: 0 50px;
+        }
+
+        .hero-content {
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .hero-content .name {
+            background: linear-gradient(90deg, #9333ea, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 24px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 24px;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            opacity: 1;
+            color: #e9d5ff;
+        }
+
+        /* 飘字样式 */
+        .float-text {
+            position: fixed;
+            font-size: 20px;
+            color: gold;
+            font-weight: bold;
+            pointer-events: none;
+            animation: floatUp 1.5s ease-out forwards;
+            text-shadow: 0 0 5px rgba(0,0,0,0.8);
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-80px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="navbar">
+        <button class="nav-btn" onclick="showFloat('平安 +1')">首页</button>
+        <button class="nav-btn" onclick="showFloat('知识 +1')">搜索</button>
+        <button class="nav-btn" onclick="showFloat('快乐 +1')">登录</button>
+        <button class="nav-btn primary" onclick="showFloat('好运 +1')">注册</button>
+        <button class="nav-btn" onclick="showFloat('财富 +1')">菜单</button>
+    </nav>
+
+    <!-- 主内容区 -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Hi! 👋<br>I'm <span class="name">bozhe</span></h1>
+            <p>点一点，收获好运 🙏</p>
+            <div class="social-links">
+                <a href="https://github.com/bozhe781786" target="_blank">GitHub</a>
+                <a href="https://bilibili.com" target="_blank">B站</a>
+                <a href="mailto:your-email@example.com">邮箱</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 通用飘字函数
+        function showFloat(text) {
+            const floatText = document.createElement('span');
+            floatText.className = 'float-text';
+            floatText.textContent = text;
+            
+            // 在点击位置附近随机偏移
+            const x = event.clientX + (Math.random() * 20 - 10);
+            const y = event.clientY + (Math.random() * 20 - 10);
+            floatText.style.left = x + 'px';
+            floatText.style.top = y + 'px';
+            
+            document.body.appendChild(floatText);
+            
+            // 1.5秒后自动消失
+            setTimeout(() => {
+                floatText.remove();
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
